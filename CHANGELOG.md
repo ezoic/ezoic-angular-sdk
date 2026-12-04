@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Jest ignores built packages in `dist/`, avoiding duplicate package-name warnings after a build.
+
 - `EzoicRewardedService.requestAndShow()` and `requestWithOverlay()` now force `alwaysCallback`
   internally so the returned Promise always resolves — previously it could hang forever on ad
   decline (no-fill, user cancel, closed before reward) because the runtime only invokes its
