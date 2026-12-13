@@ -9,6 +9,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Build tooling uses `css-what` 8.1.0 or newer to address selector parsing and serialization
+  vulnerabilities.
+
 - Jest ignores built packages in `dist/`, avoiding duplicate package-name warnings after a build.
 
 - `EzoicRewardedService.requestAndShow()` and `requestWithOverlay()` now force `alwaysCallback`
