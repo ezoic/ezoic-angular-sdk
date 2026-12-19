@@ -4,12 +4,19 @@ Official Ezoic SDK for Angular — wraps the Ezoic `ezstandalone` client integra
 management, display ads, SPA routing, consent, rewarded ads and video) as idiomatic Angular
 standalone components, providers and services.
 
-> **Status: early development (0.x).** API not yet stable. See the
-> [repository](https://github.com/ezoic/ezoic-angular-sdk) for the roadmap and changelog.
+**Version 1.1.0.** Includes display ads, SPA routing, consent, rewarded ads and video. See the
+[repository](https://github.com/ezoic/ezoic-angular-sdk) for the roadmap and changelog.
+
+## Installation
+
+```bash
+npm install @ezoic/angular-sdk
+```
 
 ## Requirements
 
-- Angular 20, 21 or 22
+- Angular 21, including `@angular/common`, `@angular/core` and `@angular/router`.
+  The primary package imports the router even when `withRouterRefresh()` is unused.
 
 ## Usage
 

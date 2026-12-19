@@ -54,5 +54,10 @@ jobs:
       - name: Build single-file site demos
         run: node examples/site-demos/inline.mjs
 
-      - name: Verify package is publish-ready
-        run: cd dist/angular-sdk && npm pack --dry-run
+      - name: Pack and test clean consumer
+        run: |
+          mkdir -p artifacts
+          npm pack ./dist/angular-sdk --pack-destination artifacts --json > artifacts/pack.json
+          TARBALL="$(node -p "'artifacts/' + require('./artifacts/pack.json')[0].filename")"
+          npm run smoke:consumer -- "$TARBALL"
+          npm run smoke:consumer -- "$TARBALL" 21.0.0
