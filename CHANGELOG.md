@@ -7,10 +7,30 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] - Unreleased (prepared 2026-12-18)
+
+### Changed
+
+- Prepared manual npm Trusted Publishing from `master`; initial publication remains pending npm
+  owner authentication and publication of the tested release tarball.
+- Declare Angular 21 support, matching the build toolchain and verified consumer. The router is a
+  required peer because the primary entry point imports it, even without `withRouterRefresh()`.
+- Include the MIT license in the distributable package.
+
 ### Fixed
+
+- Rewarded ads use the Ezoic page runtime's host-correct loader by default. Explicit loader URLs
+  remain available for pages without Ezoic JS integration.
+- Defer rewarded initialization until page-level display ads initialize (or the first rewarded
+  operation needs it), preserving the first display ad request and pageview ownership.
+- Preserve executing `ezstandalone.cmd` and `ezRewardedAds.cmd` queue objects after runtime load,
+  so later commands execute instead of being lost when a live queue is replaced.
 
 - Build tooling uses `css-what` 8.1.0 or newer to address selector parsing and serialization
   vulnerabilities.
+- Pin patched `glob`, `minimatch`, and `semver` releases for build tooling. The remaining
+  `tar` advisories need upstream support: `pacote` and `node-gyp` use the Node stream API
+  removed in tar 8, which also drops Node 20 support.
 
 - Jest ignores built packages in `dist/`, avoiding duplicate package-name warnings after a build.
 

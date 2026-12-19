@@ -6,15 +6,19 @@ and video with idiomatic standalone components, providers and services.
 
 [![CI](https://github.com/ezoic/ezoic-angular-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/ezoic/ezoic-angular-sdk/actions/workflows/ci.yml)
 
-> **Status: v1.0.0 — feature-complete.** Ships display ads, SPA routing, zero-config placements,
-> CMP/consent, rewarded ads, and video, matching the full feature roadmap below. The package is not
-> yet published to the npm registry (publishing is a manual step). See the
+> **Status: v1.1.0 prepared; npm publication pending.** Includes display ads, SPA routing,
+> zero-config placements, CMP/consent, rewarded ads and video. Initial npm publication awaits
+> maintainer authentication and registry verification. See the
 > [changelog](./CHANGELOG.md) and [roadmap](#roadmap).
 
 ## Requirements
 
-- Angular 20, 21 or 22
-- Node.js 20 or newer (for local development)
+- Angular 21, including `@angular/common`, `@angular/core` and `@angular/router`.
+  The primary package imports the router even when `withRouterRefresh()` is unused.
+  Keep installed Angular packages on matching versions. If npm reports `ERESOLVE` in an existing
+  app, install `@angular/router` at the exact version of that app's `@angular/core` before adding
+  the SDK.
+- Node.js 20.19+, 22.12+ or 24+ (for local development)
 
 ## Installation
 
@@ -240,7 +244,7 @@ export const appConfig: ApplicationConfig = {
   ```
 
 - **Opt out** by simply not adding the feature. `withRouterRefresh()` is a no-op during server-side
-  rendering, and requires `@angular/router` only when you use it (it is an optional peer dependency).
+  rendering, and uses `@angular/router`, which is a required peer dependency of the primary package.
 
 ## Consent, privacy and configuration
 

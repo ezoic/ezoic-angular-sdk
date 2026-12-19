@@ -1,17 +1,18 @@
 {
   "name": "ezoic-angular-sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Development workspace for @ezoic/angular-sdk — the official Ezoic SDK for Angular.",
   "license": "MIT",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
   },
   "scripts": {
     "ng": "ng",
-    "build": "ng build angular-sdk --configuration production",
+    "build": "ng build angular-sdk --configuration production && node scripts/copy-license.mjs",
     "watch": "ng build angular-sdk --watch --configuration development",
     "test": "jest",
+    "test:tooling": "node --test scripts/tooling.test.mjs",
     "test:watch": "jest --watch",
     "lint": "ng lint",
     "format": "prettier --write .",
@@ -21,7 +22,8 @@
     "build:demo:single": "npm run build && npm run build:demo && node examples/demo/inline.mjs",
     "build:site-demos": "ng build site-demos",
     "build:site-demos:single": "npm run build && npm run build:site-demos && node examples/site-demos/inline.mjs",
-    "pack:lib": "npm run build && cd dist/angular-sdk && npm pack"
+    "pack:lib": "npm run build && cd dist/angular-sdk && npm pack",
+    "smoke:consumer": "node scripts/smoke-consumer.mjs"
   },
   "prettier": {
     "printWidth": 100,
@@ -65,6 +67,10 @@
     "@babel/core": "^7.29.7",
     "@hono/node-server": "^2.0.5",
     "css-what": "^8.1.0",
-    "js-yaml": "^5.2.3"
+    "js-yaml": "^5.2.3",
+    "glob": "14.0.9",
+    "minimatch@>=9": "11.0.18",
+    "semver@6": "6.3.2",
+    "semver@7": "7.8.6"
   }
 }

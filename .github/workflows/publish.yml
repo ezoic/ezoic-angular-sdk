@@ -1,0 +1,79 @@
+name: Publish to npm
+
+# First publication uses the real tested tarball and an authorized npm owner.
+# See CONTRIBUTING.md. Never publish a placeholder to create the package.
+# Subsequent releases use npm Trusted Publishing with this exact identity:
+# owner ezoic, repository ezoic-angular-sdk, workflow publish.yml, environment release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Require master
+        if: github.ref != 'refs/heads/master'
+        run: |
+          echo "::error::Publish only from master (got $GITHUB_REF)"
+          exit 1
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          # An unset NODE_AUTH_TOKEN in setup-node's .npmrc can shadow OIDC.
+          package-manager-cache: false
+
+      # Trusted publishing requires npm >= 11.5.1.
+      - run: npm install -g npm@11
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm test -- --runInBand
+      - run: npm run build
+
+      - name: Pack release artifact
+        id: pack
+        run: |
+          mkdir -p artifacts
+          npm pack ./dist/angular-sdk --pack-destination artifacts --json > artifacts/pack.json
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const [pack] = JSON.parse(readFileSync('artifacts/pack.json', 'utf8'));
+          appendFileSync(process.env.GITHUB_OUTPUT, `file=artifacts/${pack.filename}\nversion=${pack.version}\n`);
+          NODE
+
+      - name: Retain exact release tarball
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: npm-release-${{ steps.pack.outputs.version }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Test clean tarball consumer
+        env:
+          TARBALL: ${{ steps.pack.outputs.file }}
+        run: npm run smoke:consumer -- "$TARBALL"
+
+      # An existing version fails rather than silently skipping verification.
+      - name: Publish tested tarball
+        env:
+          TARBALL: ${{ steps.pack.outputs.file }}
+        run: npm publish "$TARBALL" --provenance --access public
+
+      - name: Test exact public registry version
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: npm run smoke:consumer -- "@ezoic/angular-sdk@$VERSION"
