@@ -12,6 +12,7 @@
     "build": "ng build angular-sdk --configuration production && node scripts/copy-license.mjs",
     "watch": "ng build angular-sdk --watch --configuration development",
     "test": "jest",
+    "test:tooling": "node --test scripts/tooling.test.mjs",
     "test:watch": "jest --watch",
     "lint": "ng lint",
     "format": "prettier --write .",
@@ -66,6 +67,10 @@
     "@babel/core": "^7.29.7",
     "@hono/node-server": "^2.0.5",
     "css-what": "^8.1.0",
-    "js-yaml": "^5.2.3"
+    "js-yaml": "^5.2.3",
+    "glob": "14.0.9",
+    "minimatch@>=9": "11.0.18",
+    "semver@6": "6.3.2",
+    "semver@7": "7.8.6"
   }
 }

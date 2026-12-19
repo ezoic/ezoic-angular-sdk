@@ -28,6 +28,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Build tooling uses `css-what` 8.1.0 or newer to address selector parsing and serialization
   vulnerabilities.
+- Pin patched `glob`, `minimatch`, and `semver` releases for build tooling. The remaining
+  `tar` advisories need upstream support: `pacote` and `node-gyp` use the Node stream API
+  removed in tar 8, which also drops Node 20 support.
 
 - Jest ignores built packages in `dist/`, avoiding duplicate package-name warnings after a build.
 

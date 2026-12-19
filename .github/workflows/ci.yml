@@ -36,6 +36,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Test build tooling
+        run: npm run test:tooling
+
       - name: Test
         run: npm test
 
