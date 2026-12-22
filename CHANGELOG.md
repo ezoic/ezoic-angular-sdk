@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Update the test environment and build parsers to remove vulnerable `parse5` versions while
+  preserving Node 20 support.
+
 ## [1.1.0] - Unreleased (prepared 2026-12-18)
 
 ### Changed
