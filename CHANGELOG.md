@@ -11,6 +11,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Update the test environment and build parsers to remove vulnerable `parse5` versions while
   preserving Node 20 support.
+- Pin `beasties` 0.5.5 for build tooling to pull patched `domutils` 4.1.2 (`css-select` 7 and
+  `htmlparser2` 12) while preserving Node 20 support.
 
 ## [1.1.0] - Unreleased (prepared 2026-12-18)
 
