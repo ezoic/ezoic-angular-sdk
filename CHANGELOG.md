@@ -9,6 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Pin `glob` 15.0.20 and `minimatch` 11.0.31 for build tooling to address `glob` path-matching advisories while preserving Node 20 support.
 - Update the test environment and build parsers to remove vulnerable `parse5` versions while
   preserving Node 20 support.
 - Pin `beasties` 0.5.5 for build tooling to pull patched `domutils` 4.1.2 (`css-select` 7 and
